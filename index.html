@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xArm6 轴孔装配项目结果展示</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #fafafa;
+      color: #111827;
+      line-height: 1.5;
+      padding: 36px 20px 56px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    section + section {
+      margin-top: 48px;
+    }
+
+    h2 {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .grid-real {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .grid-sim {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    figure {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1f2937;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid-sim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-real { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 24px 12px 40px; }
+      .grid-real, .grid-sim { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h2>基于多模态感知的机械臂智能轴孔装配系统设计研究</h2>
+      <div class="grid-real">
+        <figure>
+          <img src="assets/real_flat_3x.gif" alt="平放 · 3× 加速" />
+          <figcaption>平放 · 3× 加速</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/real_tilted_2x.gif" alt="斜放 · 2× 加速" />
+          <figcaption>斜放 · 2× 加速</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>基于课程强化学习与变刚度导纳控制的机械臂柔顺轴孔装配研究</h2>
+      <div class="grid-sim">
+        <figure>
+          <img src="assets/sac_5deg_2mm.gif" alt="随机姿态 ±5° · 间隙 2 mm" />
+          <figcaption>随机姿态 ±5° · 间隙 2 mm</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sac_10deg_2mm.gif" alt="随机姿态 ±10° · 间隙 2 mm" />
+          <figcaption>随机姿态 ±10° · 间隙 2 mm</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sac_10deg_1mm.gif" alt="随机姿态 ±10° · 间隙 1 mm" />
+          <figcaption>随机姿态 ±10° · 间隙 1 mm</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
