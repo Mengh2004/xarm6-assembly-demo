@@ -21,48 +21,15 @@
     }
 
     section + section {
-      margin-top: 52px;
+      margin-top: 48px;
     }
 
     h2 {
       font-size: clamp(18px, 2.2vw, 22px);
       font-weight: 700;
       padding-bottom: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 1px solid #d1d5db;
-    }
-
-    h3 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #1f2937;
-      margin: 22px 0 10px;
-    }
-
-    h3 span {
-      font-weight: 400;
-      font-size: 13px;
-      color: #4b5563;
-      margin-left: 8px;
-    }
-
-    .grid-real {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 380px));
-      justify-content: center;
-      gap: 28px;
-    }
-
-    .grid-sim {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .grid-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
     }
 
     .scene-row {
@@ -74,6 +41,7 @@
       border: 1px solid #e5e7eb;
       border-radius: 8px;
       padding: 16px 22px;
+      margin-bottom: 18px;
     }
 
     .scene-row img {
@@ -92,6 +60,88 @@
       color: #111827;
     }
 
+    /* Compact 2x2 MCUKF results grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .case-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-head {
+      padding: 9px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .case-formula {
+      font-size: 11.5px;
+      color: #4b5563;
+    }
+
+    .pair-inner {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .sub-plot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid #f1f5f9;
+      border-radius: 6px;
+      padding: 4px;
+      background: #ffffff;
+    }
+
+    .sub-plot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sub-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    /* Project 2 & 3 */
+    .grid-real {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .grid-sim {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
     figure {
       background: #ffffff;
       border: 1px solid #e5e7eb;
@@ -107,34 +157,113 @@
       height: auto;
     }
 
-    .grid-pair figure img {
-      padding: 6px;
-      background: #ffffff;
-    }
-
     figcaption {
-      padding: 9px 12px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #1f2937;
       border-top: 1px solid #e5e7eb;
       text-align: center;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .case-grid { grid-template-columns: 1fr; }
       .grid-sim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-real { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .scene-row { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       body { padding: 24px 12px 40px; }
-      .grid-real, .grid-sim, .grid-pair { grid-template-columns: 1fr; }
+      .pair-inner, .grid-real, .grid-sim { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main>
+    <section>
+      <h2>非线性非高斯系统中基于最大相关熵的 IMM-UKF 方法（IEEE ICIA）</h2>
+
+      <div class="scene-row">
+        <img src="assets/mcukf_tracking_scene.svg" alt="二维目标跟踪问题示意图（CV → CT → CV）" />
+        <div class="scene-text">
+          <p><strong>实验场景：二维目标跟踪问题</strong></p>
+          <p>目标在 0–1000 s 内依次经历匀速直线（CV，0–350 s）、协调转弯（CT，350–650 s）与匀速直线（CV，650–1000 s）三种运动阶段。</p>
+          <p>对比 <strong>IMM-UKF</strong>、<strong>IMM-IUKF</strong>、<strong>IMM-HUKF</strong> 与 <strong>IMM-MCUKF</strong> 在三类噪声场景下的位置与速度 RMSE，并分析核宽参数 <strong>σ</strong> 对滤波精度的影响。</p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">Case 1：高斯噪声</span>
+            <span class="case-formula">v₁~N(0,100), v₂~N(0,1e-4)</span>
+          </div>
+          <div class="pair-inner">
+            <div class="sub-plot">
+              <img src="assets/mcukf_case1_pos.svg" alt="Case 1 位置 RMSE" />
+              <span class="sub-label">位置 RMSE</span>
+            </div>
+            <div class="sub-plot">
+              <img src="assets/mcukf_case1_vel.svg" alt="Case 1 速度 RMSE" />
+              <span class="sub-label">速度 RMSE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">Case 2：厚尾噪声</span>
+            <span class="case-formula">0.9N(0,0.25)+0.1N(0,400)</span>
+          </div>
+          <div class="pair-inner">
+            <div class="sub-plot">
+              <img src="assets/mcukf_case2_pos.svg" alt="Case 2 位置 RMSE" />
+              <span class="sub-label">位置 RMSE</span>
+            </div>
+            <div class="sub-plot">
+              <img src="assets/mcukf_case2_vel.svg" alt="Case 2 速度 RMSE" />
+              <span class="sub-label">速度 RMSE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">Case 3：野值干扰</span>
+            <span class="case-formula">Δz = [100, -0.1]ᵀ</span>
+          </div>
+          <div class="pair-inner">
+            <div class="sub-plot">
+              <img src="assets/mcukf_case3_pos.svg" alt="Case 3 位置 RMSE" />
+              <span class="sub-label">位置 RMSE</span>
+            </div>
+            <div class="sub-plot">
+              <img src="assets/mcukf_case3_vel.svg" alt="Case 3 速度 RMSE" />
+              <span class="sub-label">速度 RMSE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-title">不同核宽 σ 影响对比</span>
+            <span class="case-formula">σ = 6.3, 7, 8, 10, 20（厚尾噪声）</span>
+          </div>
+          <div class="pair-inner">
+            <div class="sub-plot">
+              <img src="assets/mcukf_sigma_pos.svg" alt="不同 σ 位置 RMSE" />
+              <span class="sub-label">位置 RMSE</span>
+            </div>
+            <div class="sub-plot">
+              <img src="assets/mcukf_sigma_vel.svg" alt="不同 σ 速度 RMSE" />
+              <span class="sub-label">速度 RMSE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section>
       <h2>基于多模态感知的机械臂智能轴孔装配系统设计研究</h2>
       <div class="grid-real">
@@ -163,67 +292,6 @@
         <figure>
           <img src="assets/sac_10deg_1mm.gif" alt="随机姿态 ±10° · 间隙 1 mm" />
           <figcaption>随机姿态 ±10° · 间隙 1 mm</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section>
-      <h2>非线性非高斯系统中基于最大相关熵的 IMM-UKF 方法（IEEE ICIA）</h2>
-
-      <div class="scene-row">
-        <img src="assets/mcukf_tracking_scene.svg" alt="二维目标跟踪问题示意图（CV → CT → CV）" />
-        <div class="scene-text">
-          <p><strong>实验场景：二维目标跟踪问题</strong></p>
-          <p>目标在 0–1000 s 内依次经历匀速直线（CV，0–350 s）、协调转弯（CT，350–650 s）与匀速直线（CV，650–1000 s）三种运动阶段。</p>
-          <p>对比 <strong>IMM-UKF</strong>、<strong>IMM-IUKF</strong>、<strong>IMM-HUKF</strong> 与 <strong>IMM-MCUKF</strong> 在三类噪声场景下的位置与速度 RMSE，并分析核宽参数 <strong>σ</strong> 对滤波精度的影响。</p>
-        </div>
-      </div>
-
-      <h3>Case 1：高斯噪声<span>v₁(k) ~ N(0, 100)，v₂(k) ~ N(0, 1e-4)</span></h3>
-      <div class="grid-pair">
-        <figure>
-          <img src="assets/mcukf_case1_pos.svg" alt="Case 1 高斯噪声 位置 RMSE" />
-          <figcaption>位置 RMSE</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/mcukf_case1_vel.svg" alt="Case 1 高斯噪声 速度 RMSE" />
-          <figcaption>速度 RMSE</figcaption>
-        </figure>
-      </div>
-
-      <h3>Case 2：厚尾噪声<span>v₁(k) ~ 0.9N(0, 0.25) + 0.1N(0, 400)，v₂(k) ~ 0.9N(0, 1e-4) + 0.1N(0, 1e-2)</span></h3>
-      <div class="grid-pair">
-        <figure>
-          <img src="assets/mcukf_case2_pos.svg" alt="Case 2 厚尾噪声 位置 RMSE" />
-          <figcaption>位置 RMSE</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/mcukf_case2_vel.svg" alt="Case 2 厚尾噪声 速度 RMSE" />
-          <figcaption>速度 RMSE</figcaption>
-        </figure>
-      </div>
-
-      <h3>Case 3：野值干扰<span>Δz = [100, -0.1]ᵀ</span></h3>
-      <div class="grid-pair">
-        <figure>
-          <img src="assets/mcukf_case3_pos.svg" alt="Case 3 野值干扰 位置 RMSE" />
-          <figcaption>位置 RMSE</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/mcukf_case3_vel.svg" alt="Case 3 野值干扰 速度 RMSE" />
-          <figcaption>速度 RMSE</figcaption>
-        </figure>
-      </div>
-
-      <h3>不同核宽 σ 的影响对比<span>厚尾噪声场景（IMM-MCUKF：σ = 6.3, 7, 8, 10, 20）</span></h3>
-      <div class="grid-pair">
-        <figure>
-          <img src="assets/mcukf_sigma_pos.svg" alt="不同 σ 位置 RMSE" />
-          <figcaption>位置 RMSE</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/mcukf_sigma_vel.svg" alt="不同 σ 速度 RMSE" />
-          <figcaption>速度 RMSE</figcaption>
         </figure>
       </div>
     </section>
